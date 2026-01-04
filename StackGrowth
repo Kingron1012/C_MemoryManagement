@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <stdbool.h>
+/*
+Created: 28/12/2025
+Solved: 28/12/2025
+*/
+
+// Task: Write a program in C to determine if the stack is growing up or down.
+
+// Create a recursive function that returns a bool and accepts the address of a variable or NULL
+bool upordown(int *other)
+{
+    // Create a new integer named x
+    // We will use this as a point in memmory
+    int x;
+
+    // If no address is provided (meaning no recursion has been done)
+    // Then we return the function using the address of the variable we just created as the previous point in memory
+    if (!other)
+    {
+        return upordown(&x);
+    }
+    // Else we return a bool that returns true if the address of the recently created variable (x) is higher than the previously created variable (other)
+    else
+    {
+        return &x > other;
+    }
+}
+
+// Main Function
+int main(){
+    //Prints "UP" if upordown() returns TRUE and prints "DOWN" if upordown() returns FALSE
+    //PrintFormat: "%s\n" meaning print the following as a string and skip a line
+    printf("%s\n", upordown(NULL) ? "UP" : "DOWN");
+    return 0;
+}
